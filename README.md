@@ -1,7 +1,9 @@
 # Effective Shafarevich, Isogeny, and Unfixed-Conductor Northcott Bounds for Abelian Varieties
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.08 (First version: December 9, 2026; This version: December 10, 2026)
+**Version:** 1.08 (First version: December 9, 2026; This version: December 10, 2026)  
+**Zenodo DOI (v1.08):** [10.5281/zenodo.25061405](https://doi.org/10.5281/zenodo.25061405) ([all versions: 10.5281/zenodo.25061404](https://doi.org/10.5281/zenodo.25061404))  
+**Hexagon:** [hexagon:2612.01092](https://hexagonmath.org/2612.01092)
 
 ## Abstract
 
