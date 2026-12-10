@@ -1,13 +1,13 @@
 step_id	module	declaration	depends_on	role
-1	Shafarevich.Reduction	Shafarevich.subalgebra_rank_bound	Mathlib	Integral 2-adic subalgebra spanned by paired matrix image and mod-2 reduction
-2	Shafarevich.Separator	Shafarevich.trace_separator_quotient	Shafarevich.Reduction	Trace-difference ideal generator a and conjugation-invariant mod-2 separating subset
-3	Shafarevich.OpenKernel	Shafarevich.open_reduction_kernel	Shafarevich.Reduction	Compactness proof of openness of the reduction kernel on continuous 2-adic representations
+1	Shafarevich.Reduction	Shafarevich.residualCongruence; Shafarevich.residual_size	Mathlib	Integral 2-adic subalgebra spanned by paired matrix image and mod-2 reduction
+2	Shafarevich.Separator	Shafarevich.lattice_separator	Shafarevich.Reduction	Trace-difference ideal generator a and conjugation-invariant mod-2 separating subset
+3	Shafarevich.OpenKernel	Shafarevich.residual_kernel_open	Shafarevich.Reduction	Compactness proof of openness of the reduction kernel on continuous 2-adic representations
 4	Shafarevich.TraceTest	Shafarevich.continuous_trace_separator	Shafarevich.Separator; Shafarevich.OpenKernel	Comparator target 2: intrinsic continuous 2-adic trace-separating quotient of size < 2^(2n^2)
 5	Shafarevich.GaloisTest	Shafarevich.galois_trace_extension	Shafarevich.TraceTest	Comparator target 1: finite Galois intermediate field L/K of degree < 2^(2n^2) with separating class C
 6	Shafarevich.HeightBox	Shafarevich.height_box; Shafarevich.integral_box_count	Mathlib	Comparator targets 5 & 6: common denominator + conjugate height box and residue-separated integral box count
 7	Shafarevich.Northcott	Shafarevich.projective_northcott; Shafarevich.projective_box_count	Shafarevich.HeightBox	Comparator targets 3 & 4: Lemma 2.4 explicit projective Northcott count <= exp(2 N d^2 (H+3))
-8	Shafarevich.Tuples	Shafarevich.tuple_product_count	Mathlib	Positive-integer tuple product counting bound
-9	Shafarevich.PrimeSets	Shafarevich.prime_set_encoding	Shafarevich.Tuples	Injective encoding of finite sets of finite places by rational-prime index tuples
+8	Shafarevich.Tuples	PositiveTupleCount.admissibleTuples; PositiveTupleCount.card_admissibleTuples_le	Mathlib	Positive-integer tuple product counting bound
+9	Shafarevich.PrimeSets	Shafarevich.prime_set_count	Shafarevich.Tuples	Injective encoding of finite sets of finite places by rational-prime index tuples
 10	Shafarevich.BadLoci	Shafarevich.bad_reduction_sets	Shafarevich.PrimeSets	Comparator target 7: Lemma 6.1 bad-reduction prime-set count <= 2^d exp(2X)
 11	Shafarevich.Descent	Shafarevich.Cocycles; Shafarevich.restrictCocycle; Shafarevich.cocycle_descent_count	Mathlib	Comparator target 8: Lemma 2.5 non-abelian 1-cocycle count <= k B^(m+B)
 12	Shafarevich.Grid	Shafarevich.single_point_bound	Mathlib	Comparator target 9: Lemma 6.2(1) combinatorial seminorm single-point bound <= s^2 H

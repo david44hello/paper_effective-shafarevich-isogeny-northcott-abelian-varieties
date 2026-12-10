@@ -162,8 +162,12 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against the frozen v1.08 manuscript and cold verification on
+    Lean/Mathlib v4.35.0 passed with zero errors (3833 jobs, 11/11 PrintAxioms and 23/23 public
+    axiom probes strictly [propext, Classical.choice, Quot.sound], 7/7 whole-library export
+    checkers including standalone nanoda 0.4.32 on 70,794 declarations with export SHA-256
+    b96079c7, and 4/4 sandboxed bwrap lake comparator runs including --paranoid and negative
+    control exit 1).
 alignment:
   namespace: Shafarevich
   statements:

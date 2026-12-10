@@ -74,6 +74,29 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 4. Verification
 
-Pending independent statement audit and cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed
-`bwrap` `lake comparator`).
+Independently verified from an empty `.lake/build` on commit `7e9af7104f49480e254dc1e3bf334b13d51e4ccd`
+(with all `21` `.lean` files, `comparator.json`, `CLAIM_MAP.tsv`, `AUDIT.md`, `scripts/`, and build
+manifests carried over byte-identically):
+
+- **Cold `bash scripts/check.sh`:** `Build completed successfully (3833 jobs)`, `0` errors across all
+  `19` zero-sorry proof modules (`21` `.lean` files total), `Audited 13 distinct declarations across
+  7 mapped rows (5 unmapped)`, `AUDIT.md` exact match.
+- **Axiom reports:** `PrintAxioms.lean` (`11/11` compared targets) and an independent full public
+  probe (`23/23` public theorems across `Shafarevich`, `PositiveTupleCount`, and
+  `ShafarevichCompanion`) depend strictly on `[propext, Classical.choice, Quot.sound]` (`0` custom
+  axioms).
+- **Whole-library kernel replay & standalone `nanoda 0.4.32` (`7/7` checkers):**
+  - `leanchecker` olean replay: PASS (`18` inventoried modules, peak RSS `3.3 GB`);
+  - `leanexport`: PASS (`45/45` safe names, `68,501` records, `528,787,643` bytes, SHA-256
+    `b96079c71673c084a944a958dc6087a53eb7f3ba5144829a4e21627d00001a96`, `0` unsafe/partial);
+  - All `6/6` export checkers PASS: `leanchecker --from-export`, `leanchecker-paranoid --from-export`,
+    `lean4lean --import` (`68,498` declarations), bundled `nanoda` (`70,794` declarations),
+    `con-leche --verified` (`68,501` declarations), `con-ron --verified` (`68,501` declarations);
+  - Standalone `nanoda 0.4.32`: `Checked 70794 declarations with no typechecker errors`.
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, all `11` targets):**
+  - Standard (`3,822` jobs): `Your solution is okay!`;
+  - External standalone `nanoda 0.4.32`: `Your solution is okay!`;
+  - Paranoid (`--paranoid`, `6/6` kernels: Lean paranoid, `lean4lean` `68,399`, `nanoda`,
+    `con-leche --verified` `68,402`, `con-ron --verified` `68,402`, Lean default): `Your solution is okay!`;
+  - Negative control (mutated `finrank K L < 2^(2*n^2)` to `+ 1` in `RegistryChallenge.lean`):
+    rejected with exit code `1` (`Shafarevich.galois_trace_extension` mismatch).
