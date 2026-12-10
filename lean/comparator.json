@@ -1,0 +1,23 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Shafarevich.galois_trace_extension",
+    "Shafarevich.continuous_trace_separator",
+    "Shafarevich.projective_northcott",
+    "Shafarevich.projective_box_count",
+    "Shafarevich.height_box",
+    "Shafarevich.integral_box_count",
+    "Shafarevich.bad_reduction_sets",
+    "Shafarevich.cocycle_descent_count",
+    "Shafarevich.single_point_bound",
+    "Shafarevich.embedded_field_count",
+    "Shafarevich.relative_field_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
