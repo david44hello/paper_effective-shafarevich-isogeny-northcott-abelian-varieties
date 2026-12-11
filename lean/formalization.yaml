@@ -1,36 +1,32 @@
 version: v0.4
 project:
   name: >-
-    Intrinsic 2-Adic Trace Separation and Quantitative Arithmetic Counting Engines for Effective
-    Shafarevich, Isogeny, and Northcott Bounds (Lemmas 2.2(2), 2.4, 2.5, 6.1, 6.2(1) and Section 5)
+    Uniform 2-Adic Galois Trace Separator for Effective Abelian-Variety Isogeny Bounds (Theorem
+    1.3(2) / Section 5)
   description: >-
-    A Lean 4.35.0 formalization of the unconditional 2-adic Galois trace-separation and
-    quantitative arithmetic counting engines from "Effective Shafarevich, Isogeny, and
-    Unfixed-Conductor Northcott Bounds for Abelian Varieties" (Dave Goel, v1.08, 22 pp.). The
-    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 167 lines, 11
-    deliberate statement-side sorry placeholders) compares eleven 100% unconditional theorems with
-    exact definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
-    Quot.sound): (1)-(2) Shafarevich.galois_trace_extension and
-    Shafarevich.continuous_trace_separator (Theorem 1.3(2) / Section 5 intrinsic mod-2 Galois image
-    algebra: finite Galois intermediate field of degree < 2^(2n^2) with open kernel and nonempty
-    conjugation-stable trace-separating subset); (3)-(6) Shafarevich.projective_northcott,
-    Shafarevich.projective_box_count, Shafarevich.height_box, and Shafarevich.integral_box_count
-    (Lemma 2.4 complete: explicit projective Northcott count <= exp(2 N d^2 (H+3)) on P^N(K));
-    (7) Shafarevich.bad_reduction_sets (Lemma 6.1 complete: finite-place bad-reduction set count
-    <= 2^d exp(2X)); (8) Shafarevich.cocycle_descent_count (Lemma 2.5 core: non-abelian 1-cocycle
-    count <= k B^(m+B)); (9) Shafarevich.single_point_bound (Lemma 6.2(1) combinatorial seminorm
-    core: single combination with coefficients in [0,s] and norm <= s^2 H); and (10)-(11)
-    Shafarevich.embedded_field_count and Shafarevich.relative_field_count (Lemma 2.2(2) Minkowski
-    discriminant-capped field count <= exp(2 D^3 (L+3))). A separate isolated companion library
-    (lean/Companion.lean, lean/Companion/ArithmeticInputs.lean, lean/Companion/Chebotarev.lean,
-    never imported by Shafarevich.lean, RegistryChallenge.lean, or RegistrySolution.lean) records
-    the UNREFEREED December 7, 2026 arithmetic inequalities and quantitative Chebotarev bound as
-    explicit named Prop interfaces (zero Lean axioms) and derives unfixed_count and
-    separating_prime_of_input (exact cutoff 200 c_Ch g^4 2^(16g^2) B^2). The main geometric
-    abelian-variety theorems (Theorems 1.1, 1.2, 1.3(1), full 1.4), Faltings-height normalization
-    (Lemma 2.1, Corollary 2.3), local-different discriminant cap (Lemma 2.2(1)), analytic
-    Artin-GRH / Artin-Chebotarev (Lemma 3.1, Proposition 3.2), and Lemma 6.2(2) are NOT formalized
-    in Lean.
+    A Lean 4.35.0 formalization of the unconditional uniform 2-adic Galois trace-separation theorem
+    from "Effective Shafarevich, Isogeny, and Unfixed-Conductor Northcott Bounds for Abelian
+    Varieties" (Dave Goel, v1.08, 22 pp.). The standalone Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean, 52 lines, 2 deliberate statement-side sorry placeholders)
+    compares the two 100% unconditional uniform 2-adic trace-separator theorems with exact
+    definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound): (1) Shafarevich.galois_trace_extension (Theorem 1.3(2) / Section 5: given any two
+    continuous integral 2-adic representations rho, sigma : Gal(E/K) -> GL_n(Z_2) with differing
+    traces, constructs a finite Galois intermediate field L/K of degree < 2^(2n^2) with surjective
+    restriction, kernel containing ker rho inter ker sigma, and a nonempty conjugation-stable
+    trace-separating subset C); and (2) Shafarevich.continuous_trace_separator (the underlying
+    topological-group theorem constructing an open normal finite-index congruence of size <
+    2^(2n^2) and a nonzero 2-adic trace-difference divisor a detecting differing traces via
+    non-divisibility by 2a). Additional supporting arithmetic counting estimates (Lemmas 2.2(2),
+    2.4, 2.5, 6.1, 6.2(1)) remain compiled and audited in the companion library lean/Shafarevich/
+    outside comparator.json, and a separate isolated companion library (lean/Companion.lean,
+    lean/Companion/ArithmeticInputs.lean, lean/Companion/Chebotarev.lean, never imported by
+    Shafarevich.lean, RegistryChallenge.lean, or RegistrySolution.lean) records explicit named Prop
+    interfaces (zero Lean axioms) for the UNREFEREED December 7, 2026 height and Chebotarev bounds.
+    The main geometric abelian-variety theorems (Theorems 1.1, 1.2, 1.3(1), full 1.4),
+    Faltings-height normalization (Lemma 2.1, Corollary 2.3), local-different discriminant cap
+    (Lemma 2.2(1)), analytic Artin-GRH / Artin-Chebotarev (Lemma 3.1, Proposition 3.2), and Lemma
+    6.2(2) are NOT formalized in Lean.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -101,25 +97,21 @@ sources:
 status:
   completeness: partial
   scope: >-
-    Compares eleven unconditional theorems in lean/RegistryChallenge.lean (167 lines, 11 deliberate
-    statement-side sorry placeholders) and lean/RegistrySolution.lean:
-    Shafarevich.galois_trace_extension and Shafarevich.continuous_trace_separator (Theorem 1.3(2) /
-    Section 5 intrinsic 2-adic trace-separator extension of degree < 2^(2n^2)),
-    Shafarevich.projective_northcott, Shafarevich.projective_box_count, Shafarevich.height_box, and
-    Shafarevich.integral_box_count (Lemma 2.4 complete projective Northcott count),
-    Shafarevich.bad_reduction_sets (Lemma 6.1 complete bad-reduction set count),
-    Shafarevich.cocycle_descent_count (Lemma 2.5 algebraic 1-cocycle count core),
-    Shafarevich.single_point_bound (Lemma 6.2(1) combinatorial seminorm single-point core), and
-    Shafarevich.embedded_field_count and Shafarevich.relative_field_count (Lemma 2.2(2) Minkowski
-    discriminant-capped field count), supported by 14 unconditional modules under lean/Shafarevich/
-    plus root lean/Shafarevich.lean and lean/RegistrySolution.lean (16 unconditional zero-sorry
-    proof modules; plus isolated companion lean/Companion.lean and 2 lean/Companion/* modules
-    giving 19 zero-sorry proof modules total; zero sorry, zero custom Lean axioms, zero
-    native_decide). Isolated companion Companion/ArithmeticInputs.lean and Companion/Chebotarev.lean
-    (never imported by Shafarevich.lean, RegistryChallenge.lean, or RegistrySolution.lean) define
-    explicit named Prop interfaces for the UNREFEREED height/Chebotarev inputs and prove
-    unfixed_count and separating_prime_of_input. Does NOT formalize Theorems 1.1, 1.2, 1.3(1), full
-    1.4, Lemma 2.1, Lemma 2.2(1), Corollary 2.3, Lemma 3.1, Proposition 3.2, or Lemma 6.2(2).
+    Compares the two unconditional uniform 2-adic trace-separator theorems in
+    lean/RegistryChallenge.lean (52 lines, 2 deliberate statement-side sorry placeholders) and
+    lean/RegistrySolution.lean: Shafarevich.galois_trace_extension and
+    Shafarevich.continuous_trace_separator (Theorem 1.3(2) / Section 5 intrinsic mod-2 image
+    algebra producing a finite Galois intermediate field L/K of degree < 2^(2n^2) with open kernel
+    and nonempty conjugation-stable trace-separating subset C). Nine additional unconditional
+    supporting counting estimates (projective Northcott, bad-reduction sets, 1-cocycle descent,
+    combinatorial single-point bound, and Minkowski field counts) remain compiled and audited in
+    lean/Shafarevich/ outside comparator.json (16 unconditional zero-sorry proof modules plus 3
+    isolated companion modules = 19 zero-sorry proof modules across 21 .lean files; zero sorry,
+    zero custom Lean axioms, zero native_decide). Isolated companion Companion/ArithmeticInputs.lean
+    and Companion/Chebotarev.lean (never imported by Shafarevich.lean, RegistryChallenge.lean, or
+    RegistrySolution.lean) define explicit named Prop interfaces for the UNREFEREED height and
+    Chebotarev inputs. Does NOT formalize Theorems 1.1, 1.2, 1.3(1), full 1.4, Lemma 2.1, Lemma
+    2.2(1), Corollary 2.3, Lemma 3.1, Proposition 3.2, or Lemma 6.2(2).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -132,27 +124,28 @@ automation:
     tool_setup: >-
       Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
       library (lean/Shafarevich/), isolated companion (lean/Companion/), and challenge/solution
-      statements (including a tuple-counting lemma contributed by an auxiliary solver session); a
-      Google Gemini coordinating session unified all 11 unconditional theorems into one pure
-      Apache-2.0 Palomar Comparator slate and assembled the claim maps, audit scripts, and metadata;
-      and an independent Google Gemini verifier session (separate run, zero code authored) audited
-      statements against the frozen v1.08 manuscript and independently verified the cold build,
-      kernel axiom reports, kernel replay, and comparator checks.
+      statements; a Google Gemini coordinating session focused the pure Apache-2.0 Palomar
+      Comparator slate on the two uniform 2-adic trace-separator headline theorems while keeping
+      the supporting counting estimates in lean/Shafarevich/, and assembled the claim maps, audit
+      scripts, and metadata; and an independent Google Gemini verifier session (separate run, zero
+      code authored) audited statements against the frozen v1.08 manuscript and independently
+      verified the cold build, kernel axiom reports, kernel replay, and comparator checks.
 fidelity:
   divergences: >-
-    (1) Partial paper scope: geometric polarized/unpolarized Shafarevich bounds (Theorems 1.1 and
-    1.2), Gaudron-Remond minimal isogeny degrees and End_K(A) bases (Theorem 1.3(1)), full
-    geometric unfixed-S Northcott (Theorem 1.4), Faltings-height normalization and base change
-    (Lemma 2.1, Corollary 2.3), local-different discriminant cap from a ramification set T (Lemma
-    2.2(1)), non-abelian Artin-GRH and explicit Artin-Chebotarev (Lemma 3.1, Proposition 3.2), the
-    Brauer-Nesbitt/Faltings step from non-isogeny to a trace discrepancy, and Poincare complete
-    reducibility / regulator r-tuple reduction (Lemma 6.2(2)) are NOT formalized in Lean.
-    (2) Abstract/stronger generality of proved counting engines: galois_trace_extension and
-    continuous_trace_separator hold for arbitrary matrix size n (paper takes n = 2g) and arbitrary
-    continuous 2-adic Galois representations; cocycle_descent_count bounds actual 1-cocycles (hence
-    also cohomology classes) for an arbitrary finite-index subgroup N acting trivially;
-    single_point_bound operates on any seminormed additive group with additive maps into Q-vector
-    spaces; relative_field_count takes explicit degree and log-discriminant caps directly.
+    (1) Focused Comparator slate and partial paper scope: lean/comparator.json checks the two
+    unconditional uniform 2-adic trace-separator theorems (galois_trace_extension,
+    continuous_trace_separator); nine supporting arithmetic counting lemmas remain in
+    lean/Shafarevich/ outside comparator.json. Geometric polarized/unpolarized Shafarevich bounds
+    (Theorems 1.1 and 1.2), Gaudron-Remond minimal isogeny degrees and End_K(A) bases (Theorem
+    1.3(1)), full geometric unfixed-S Northcott (Theorem 1.4), Faltings-height normalization and
+    base change (Lemma 2.1, Corollary 2.3), local-different discriminant cap from a ramification
+    set T (Lemma 2.2(1)), non-abelian Artin-GRH and explicit Artin-Chebotarev (Lemma 3.1,
+    Proposition 3.2), the Brauer-Nesbitt/Faltings step from non-isogeny to a trace discrepancy, and
+    Poincare complete reducibility / regulator r-tuple reduction (Lemma 6.2(2)) are NOT formalized
+    in Lean.
+    (2) Abstract generality of the trace separator: galois_trace_extension and
+    continuous_trace_separator hold for arbitrary matrix size n (the paper specializes to n = 2g)
+    and arbitrary continuous integral 2-adic representations with differing traces.
     (3) Isolated UNREFEREED companion (Companion.lean, Companion/ArithmeticInputs.lean,
     Companion/Chebotarev.lean, never imported by Comparator or Shafarevich): records explicit named
     Prop interfaces StableHeightInput, GeneratingPointInput, and ChebotarevInput (zero Lean axioms)
@@ -162,17 +155,13 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Independent statement audit against the frozen v1.08 manuscript and cold verification on
-    Lean/Mathlib v4.35.0 passed with zero errors (3833 jobs, 11/11 PrintAxioms and 23/23 public
-    axiom probes strictly [propext, Classical.choice, Quot.sound], 7/7 whole-library export
-    checkers including standalone nanoda 0.4.32 on 70,794 declarations with export SHA-256
-    b96079c7, and 4/4 sandboxed bwrap lake comparator runs including --paranoid and negative
-    control exit 1).
+    Pending independent cold verification of the trimmed two-target v2.02 Palomar challenge
+    (0-byte diff across all 18 library .lean files in lean/Shafarevich/ and lean/Companion/ from v2.01).
 alignment:
   namespace: Shafarevich
   statements:
   - source: >-
-      Theorem 1.3(2) / Section 5 (intrinsic 2-adic Galois trace-separating extension): for two
+      Theorem 1.3(2) / Section 5 (uniform 2-adic Galois trace-separating extension): for two
       continuous integral 2-adic representations of Gal(E/K) with differing traces, constructs a
       finite Galois intermediate field L/K of degree < 2^(2n^2) with surjective restriction, kernel
       containing ker rho inter ker sigma, and nonempty conjugation-stable trace-separating subset C.
@@ -184,86 +173,10 @@ alignment:
       Separator, OpenKernel, and Reduction.
   - source: >-
       Theorem 1.3(2) / Section 5 (continuous 2-adic trace-separating quotient): constructs an open
-      normal finite-index congruence of size < 2^(2n^2) and trace-difference generator a != 0
-      detecting differing traces via non-divisibility by 2a.
+      normal finite-index congruence of size < 2^(2n^2) and nonzero 2-adic trace-difference divisor
+      a detecting differing traces via non-divisibility by 2a.
     lean: Shafarevich.continuous_trace_separator
     module: RegistryChallenge
     status: proved
     note: >-
       Unconditional pure-Mathlib theorem; proved in Shafarevich.TraceTest.
-  - source: >-
-      Lemma 2.4 (explicit projective Northcott count on P^N(K)): for N >= 1 and H >= 1, bounds
-      points of P^N(K) of absolute logarithmic Weil height <= H by <= exp(2 N d^2 (H+3)).
-    lean: Shafarevich.projective_northcott
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.Northcott via HeightBox.
-  - source: >-
-      Lemma 2.4 (multiplicative projective box count): bounds points of P^N(K) with relative
-      multiplicative height <= R by <= (N+1) * ((floor(R)+1) * (floor(2R)+1)^d)^N.
-    lean: Shafarevich.projective_box_count
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.Northcott.
-  - source: >-
-      Lemma 2.4 (common integer denominator and conjugate height box): every x in K admits a
-      nonzero natural denominator n <= mulHeight_1(x) with n * x integral and all archimedean
-      conjugates <= mulHeight_1(x).
-    lean: Shafarevich.height_box
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.HeightBox.
-  - source: >-
-      Lemma 2.4 (residue-separated integral box count): algebraic integers in O_K with all
-      archimedean places <= R are bounded in number by <= m^d whenever 2R < m.
-    lean: Shafarevich.integral_box_count
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.HeightBox.
-  - source: >-
-      Lemma 6.1 (bad-reduction prime-set count): finite sets of finite places of K with summed log
-      prime norm <= X are bounded in number by <= 2^d * exp(2X) for X >= 0.
-    lean: Shafarevich.bad_reduction_sets
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.BadLoci via PrimeSets and Tuples.
-  - source: >-
-      Lemma 2.5 (algebraic non-abelian 1-cocycle count core): for a finite coefficient group T of
-      order B and finite-index subgroup N <= G of index m acting trivially, bounds 1-cocycles whose
-      restricted kernel lies in a family of k subgroups by <= k * B^(m+B).
-    lean: Shafarevich.cocycle_descent_count
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.Descent.
-  - source: >-
-      Lemma 6.2(1) (combinatorial seminorm single-point core): given s additive maps into Q-vector
-      spaces each detecting a point of seminorm <= H, finds coefficients in [0,s] giving a single
-      point detected by all s maps with seminorm <= s^2 H.
-    lean: Shafarevich.single_point_bound
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.Grid.
-  - source: >-
-      Lemma 2.2(2) (Minkowski embedded Q-subfield count): bounds embedded number fields of absolute
-      degree <= D and |discr F| <= Delta inside a char-0 ambient field A.
-    lean: Shafarevich.embedded_field_count
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.FieldCount via Minkowski's theorem.
-  - source: >-
-      Lemma 2.2(2) (Minkowski relative field count envelope): bounds intermediate fields F/K inside
-      a char-0 ambient field E with [F:K] <= M and log |discr F| <= L by <= exp(2 D^3 (L+3)) where
-      D = M * [K : Q].
-    lean: Shafarevich.relative_field_count
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Shafarevich.FieldEnvelope via FieldCount.

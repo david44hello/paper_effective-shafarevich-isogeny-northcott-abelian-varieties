@@ -5,12 +5,5 @@ module
 
 public import Shafarevich.GaloisTest
 public import Shafarevich.TraceTest
-public import Shafarevich.Northcott
-public import Shafarevich.HeightBox
-public import Shafarevich.BadLoci
-public import Shafarevich.Descent
-public import Shafarevich.Grid
-public import Shafarevich.FieldCount
-public import Shafarevich.FieldEnvelope
 
-/-! # Solution entry point re-exporting all 11 unconditional Palomar Comparator targets -/
+/-! # Solution entry point re-exporting both unconditional uniform 2-adic trace-separator Palomar Comparator targets -/
