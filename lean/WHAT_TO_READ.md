@@ -1,30 +1,37 @@
-# What to Read — Proof Guide
+# Uniform 2-adic trace separation by finite quotients and Galois extensions
 
-This guide explains what `lean/` proves, how its Lean statements relate to the frozen `v1.08`
-manuscript (*Effective Shafarevich, Isogeny, and Unfixed-Conductor Northcott Bounds for Abelian
-Varieties*, Dave Goel, December 10, 2026, 22 pp.), and how the release is verified.
+Both statements assume two continuous representations by invertible n by n
+matrices over the 2-adic integers. Their traces must differ at some group
+element. For a Galois extension E/K and representations of Gal(E/K), the
+first result gives a finite Galois intermediate extension L/K. The second
+constructs a finite quotient for a group with a topology. The degree in the
+first result and the quotient order in the second are each below 2^(2n²).
+Both give a nonempty conjugation-stable subset on which every lift has
+unequal traces.
 
-## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+These are steps in the proof of Theorem 1.3(2) in Section 5. Obtaining a
+prime with the desired property requires additional arguments.
 
-Both declarations in `comparator.json` are **100% unconditional**, checked with exact definition
-matching (`"definition_names": []`), and depend strictly on Mathlib and Lean's three standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`):
+## 1. The two compared results
 
-1. **`Shafarevich.galois_trace_extension`** (**Theorem 1.3(2) / Section 5 uniform `2`-adic Galois
-   trace-separation theorem**, `thm:isogeny`, lines `635–644`, proved in `Shafarevich/GaloisTest.lean`
-   via `TraceTest`, `Reduction`, `Separator`, `OpenKernel`):
-   - Given any two continuous integral `2`-adic representations `ρ, σ : Gal(E/K) →* GL_n(ℤ_2)`
-     with differing traces at some element, constructs a finite Galois intermediate field `L / K`
-     of degree `< 2 ^ (2 * n^2)` (for `n = 2g`, `< 2 ^ (8 * g^2)`), surjective restriction map with
-     open kernel containing `ker ρ ∩ ker σ`, and a nonempty conjugation-stable subset `C ⊆ Gal(L/K)`
-     every lift of which has differing traces.
-2. **`Shafarevich.continuous_trace_separator`** (**Theorem 1.3(2) / Section 5**, proved in
-   `Shafarevich/TraceTest.lean`):
-   - Constructs an open normal finite-index congruence `c : Con G` of size `< 2 ^ (2 * n^2)`, a
-     nonzero `2`-adic trace-difference divisor `a : ℤ_[2]`, and a nonempty conjugation-stable
-     subset `C ⊆ c.Quotient` detecting differing traces via `¬ 2 * a ∣ trace (ρ g) - trace (σ g)`.
+1. [The extension](Shafarevich/GaloisTest.lean) is
+   `Shafarevich.galois_trace_extension`. Restriction from Gal(E/K) onto
+   Gal(L/K) is surjective. Its kernel contains the intersection of the two
+   representation kernels. The statement identifies the map by its action
+   on L. Its kernel is open because L/K is finite.
+2. [The quotient](Shafarevich/TraceTest.lean) is
+   `Shafarevich.continuous_trace_separator`. Its quotient map has an open
+   kernel containing the same intersection. Some nonzero 2-adic integer a
+   divides every trace difference. The quotient class of an element belongs
+   to the separating subset exactly when its trace difference is **not**
+   divisible by 2a. This implies unequal traces. A nonzero difference
+   divisible by 2a would fail the test.
 
-## 2. Supporting Companion Library (`Shafarevich/`, outside `comparator.json`)
+For n = 2g the degree bound becomes 2^(8g²), as used in the paper.
+These arguments start with a trace discrepancy. They do not deduce it from
+non-isogeny or select a prime by Chebotarev.
+
+## 2. Supporting library
 
 Nine additional unconditional counting estimates remain compiled and axiom-audited in
 `lean/Shafarevich/` (outside `lean/comparator.json`):
@@ -40,9 +47,9 @@ Nine additional unconditional counting estimates remain compiled and axiom-audit
 
 `Companion.lean`, `Companion/ArithmeticInputs.lean`, and `Companion/Chebotarev.lean` are **NEVER
 imported** by `Shafarevich.lean`, `Shafarevich/*`, `RegistryChallenge.lean`, or
-`RegistrySolution.lean`. They introduce zero Lean axioms; instead they define explicit named `Prop`
-interfaces (`StableHeightInput`, `GeneratingPointInput`, `ChebotarevInput`) and derive
-`ShafarevichCompanion.unfixed_count` and `ShafarevichCompanion.separating_prime_of_input`.
+`RegistrySolution.lean`. They define explicit named `Prop` interfaces (`StableHeightInput`, `GeneratingPointInput`, `ChebotarevInput`) and derive
+`ShafarevichCompanion.unfixed_count` and `ShafarevichCompanion.separating_prime_of_input`
+under explicit hypotheses.
 
 ## 4. Not Formalized
 
@@ -55,8 +62,20 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 5. Verification
 
-Run `bash scripts/check.sh`, `lake env lean PrintAxioms.lean`, `bash scripts/kernel_replay.sh`,
-and `lake comparator --config=comparator.json` with pinned Lean and Mathlib `v4.35.0`. All `18`
-library `.lean` files (`Shafarevich.lean`, `14` `Shafarevich/*`, `Companion.lean`, `2` `Companion/*`)
-are byte-identical to `v2.01`; `v2.02` focuses `RegistryChallenge.lean`, `RegistrySolution.lean`,
-and `comparator.json` strictly on the two uniform `2`-adic trace-separator theorems.
+From `lean/`, run `bash scripts/check.sh`. The command audits 13 declarations
+on seven mapped rows. The two selected statements can be inspected with
+`lake env lean PrintAxioms.lean`. Each depends only on `propext`,
+`Classical.choice` and `Quot.sound`. The two deliberate placeholders in
+`RegistryChallenge.lean` mark the statements for comparison.
+
+The unchanged library export contained 68,501 records. All seven checker
+runs passed. The replay script runs Lean default and paranoid modes,
+lean4lean, bundled NanoDa, con-leche and con-ron. Standalone NanoDa 0.4.32
+checked the same export separately. The two NanoDa runs use the same
+implementation. Standalone NanoDa reported a printing diagnostic with
+zero typechecking errors.
+
+The two selected statements passed standard, external NanoDa 0.4.32 and
+paranoid comparison. With Comparator installed, the standard command is
+`lake comparator --config=comparator.json`. The other nine counting estimates
+are outside this comparison.

@@ -1,45 +1,35 @@
-# Lean 4 Formalization (`Shafarevich` & Isolated `Companion`)
+# Uniform 2-adic trace separation by finite quotients and Galois extensions
 
-Lean 4.35.0 (`Mathlib v4.35.0`) formalization for *"Effective Shafarevich, Isogeny, and
-Unfixed-Conductor Northcott Bounds for Abelian Varieties"* (Dave Goel, v1.08, 22 pp.; Zenodo
-Concept DOI `10.5281/zenodo.25061404`, v1.08 DOI `10.5281/zenodo.25061405`, Hexagon `2612.01092`).
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_effective-shafarevich-isogeny-northcott-abelian-varieties).
 
-## Scope
+Both statements assume two continuous representations by invertible n by n
+matrices over the 2-adic integers. Their traces must differ at some group
+element. For a Galois extension E/K and representations of Gal(E/K), the
+first result gives a finite Galois intermediate extension L/K. The second
+constructs a finite quotient for a group with a topology. The degree in the
+first result and the quotient order in the second are each below 2^(2n²).
+Both give a nonempty conjugation-stable subset on which every lift has
+unequal traces.
 
-- **Two standalone unconditional Palomar Comparator targets** (`RegistryChallenge.lean` /
-  `RegistrySolution.lean` / `comparator.json`, 52-line pure Mathlib challenge, zero external
-  hypotheses, `"definition_names": []`):
-  1. `Shafarevich.galois_trace_extension` — **Theorem 1.3(2) / Section 5** uniform `2`-adic Galois
-     trace-separating intermediate field `L / K` of degree `< 2 ^ (2 * n^2)` with surjective
-     restriction, open kernel containing `ker ρ ∩ ker σ`, and nonempty conjugation-stable
-     trace-separating subset `C`.
-  2. `Shafarevich.continuous_trace_separator` — **Theorem 1.3(2) / Section 5** topological-group
-     open finite-index congruence of size `< 2 ^ (2 * n^2)` and trace-difference divisor `a ≠ 0`
-     detecting differing traces via non-divisibility by `2 * a`.
-- **Supporting unconditional companion library (`Shafarevich/`, outside `comparator.json`):**
-  Nine additional unconditional counting estimates (**Lemmas 2.2(2), 2.4, 2.5, 6.1, 6.2(1)**)
-  remain compiled and axiom-audited in `Shafarevich/`.
-- **Isolated `UNREFEREED` companion** (`Companion.lean`, `Companion/ArithmeticInputs.lean`,
-  `Companion/Chebotarev.lean`, NEVER imported by `Shafarevich.lean`, `RegistryChallenge.lean`, or
-  `RegistrySolution.lean`): explicit named `Prop` interfaces (`StableHeightInput`,
-  `GeneratingPointInput`, `ChebotarevInput`, zero Lean axioms) deriving `unfixed_count` and
-  `separating_prime_of_input`.
-- **Not formalized in Lean:** Main geometric abelian-variety theorems (**Theorems 1.1, 1.2, 1.3(1),
-  full 1.4**), **Lemma 2.1**, **Lemma 2.2(1)**, **Corollary 2.3**, **Lemma 3.1**, **Proposition 3.2**,
-  and **Lemma 6.2(2)**.
-- **Axiom & `sorry` hygiene:** All `19` proof modules (`16` unconditional + `3` isolated companion)
-  build with zero `sorry`, zero custom Lean axioms, and zero `native_decide`, depending strictly on
-  `propext`, `Classical.choice`, and `Quot.sound`. `RegistryChallenge.lean` is statement-side
-  Comparator scaffolding containing `2` deliberate `sorry` placeholders.
+These are steps in the proof of Theorem 1.3(2) in Section 5. Obtaining a
+prime with the desired property requires additional arguments.
 
-## How to Verify
+Read the [proof guide](WHAT_TO_READ.md) for the exact divisibility test
+and the separate role of the conditional proofs.
 
-From `lean/`:
+## How to verify
 
-```bash
-bash scripts/check.sh          # builds library, solution & companion; runs hygiene & CLAIM_MAP audit
-lake env lean PrintAxioms.lean # prints types & standard-only axiom reports for both compared targets
-bash scripts/kernel_replay.sh  # replays all olean modules & 6 export checkers
+Install Lean using elan and install Python 3. Run this command in `lean/`.
+
+```sh
+bash scripts/check.sh
 ```
 
-See [WHAT_TO_READ.md](WHAT_TO_READ.md), [CLAIM_MAP.tsv](CLAIM_MAP.tsv), [PROOF_STEPS.tsv](PROOF_STEPS.tsv), [AUDIT.md](AUDIT.md), and [AUDIT_NOTES.md](AUDIT_NOTES.md) for full details.
+It builds the project and checks the axiom reports against the claim map.
+The final line on success is
+
+```text
+PASS Build, source scan and mapped declaration audit.
+```
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0.
